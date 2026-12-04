@@ -4,6 +4,10 @@ A premium, cinematic portfolio for an interior architecture and design studio. B
 
 The demo is branded as **Bluebell Interiors** because the supplied project photography carries that studio name. It is designed as a bespoke concept that can also be re-skinned and sold as a reusable template — all projects, services, testimonials and journal content live in one editable data file.
 
+| Desktop | Mobile |
+| --- | --- |
+| ![Desktop homepage](preview/home-desktop.png) | ![Mobile homepage](preview/home-mobile.png) |
+
 ---
 
 ## 1. What is included

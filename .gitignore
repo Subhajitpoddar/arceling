@@ -1,6 +1,8 @@
 # Local build and delivery artefacts
 bluebell-interiors.zip
-preview/
+preview/*
+!preview/home-desktop.png
+!preview/home-mobile.png
 source-assets/
 
 # OS files
