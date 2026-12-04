@@ -1,0 +1,12 @@
+# Local build and delivery artefacts
+bluebell-interiors.zip
+preview/
+source-assets/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
