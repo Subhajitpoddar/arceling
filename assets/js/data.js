@@ -12,7 +12,7 @@ window.BLUEBELL = {
     descriptor: "Interior Architecture & Design",
     tagline: "Spaces with a quiet echo.",
     email: "studio@bluebellinteriors.com",
-    phone: "+91 00000 00000",
+    phone: "+91\u00a000000\u00a000000",
     phoneHref: "+910000000000",
     whatsapp: "910000000000",
     address: ["Kolkata, West Bengal", "India"],

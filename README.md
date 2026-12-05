@@ -246,7 +246,7 @@ The handler validates all fields server-side, rejects header injection, silently
 - `prefers-reduced-motion` removes the WebGL scene, particles, marquee and entrance animations, and leaves content visible.
 - The custom cursor only appears after the first mouse movement and is disabled for touch and reduced-motion users.
 - Images have descriptive alt text; decorative SVG is hidden from assistive technology.
-- Colour contrast uses ivory `#F5F2EB` on near-black `#0A0A0A`, with muted text `#A6A6A6`.
+- Colour contrast uses ivory `#F5F2EB` on near-black `#0A0A0A`, with muted text `#A6A6A6` and `#8F8B82` for small labels. axe-core reports no WCAG AA violations at the tested viewport.
 
 ---
 
@@ -262,6 +262,9 @@ The build was checked with headless Chrome at 320, 390, 768, 1440 and 1920 px:
 - Empty form submission produces six field errors; a valid submission shows the success state.
 - WebGL fallback is active on small screens and when WebGL is unavailable.
 - Link and anchor check passes for all local assets.
+- `html-validate` reports zero HTML errors across all pages.
+- axe-core reports zero accessibility violations across all 8 pages.
+- Reduced-motion and CDN-blocked fallbacks keep all content visible.
 
 You can rerun the checks after editing:
 

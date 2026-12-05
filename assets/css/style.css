@@ -33,7 +33,7 @@
   --card: #191919;
   --ivory: #f5f2eb;
   --muted: #a6a6a6;
-  --muted-dark: #77736b;
+  --muted-dark: #8f8b82;
   --yellow: #f5c518;
   --gold: #d6a928;
   --line: rgba(255, 255, 255, 0.12);
@@ -1494,7 +1494,7 @@ fieldset {
 
 .project-meta span + span {
   margin-top: 2px;
-  color: #706c65;
+  color: var(--muted-dark);
 }
 
 .project-ender {
@@ -3457,6 +3457,73 @@ fieldset {
 }
 
 /* Simple page utilities */
+.section-head .display {
+  margin-top: 24px;
+}
+
+.contact-cta h2 {
+  margin-top: 22px;
+}
+
+.contact-cta .body-copy {
+  max-width: 38ch;
+  margin-bottom: 16px;
+}
+
+.noscript-copy {
+  margin-bottom: 32px;
+}
+
+.noscript-copy--spaced {
+  margin-bottom: 40px;
+}
+
+.project-index-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.section-footer--archive {
+  margin-top: 64px;
+}
+
+.fallback-notes {
+  display: grid;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.case-duration {
+  margin-top: 24px;
+}
+
+.case-duration span {
+  color: var(--ivory);
+}
+
+.process-track--offset {
+  margin-top: 70px;
+}
+
+.error-page {
+  padding-top: 180px;
+  min-height: 70vh;
+}
+
+.error-page__title {
+  max-width: 12ch;
+  margin-top: 30px;
+}
+
+.error-page__lead {
+  margin-top: 26px;
+}
+
+.error-page__actions {
+  margin-top: 34px;
+}
+
 .mt-0 {
   margin-top: 0;
 }
