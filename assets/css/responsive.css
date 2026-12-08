@@ -781,7 +781,7 @@
   .hero {
     min-height: 100svh;
     padding-top: 104px;
-    padding-bottom: 28px;
+    padding-bottom: 78px;
   }
 
   .hero-kicker {
@@ -851,6 +851,20 @@
   .hero-media img,
   .hero-slide img {
     object-position: 62% center;
+  }
+
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .whatsapp-float__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .whatsapp-float__label {
+    display: none;
   }
 
   .hero-slider-bar {
