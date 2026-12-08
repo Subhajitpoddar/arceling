@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS
+   ARCELING INTERIORS
    Responsive adaptations
    Desktop 1920 / Laptop 1440 / Tablet 768 / Mobile 375 / Mobile 320
    ========================================================================== */
@@ -532,11 +532,29 @@
   .archive-head {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+  }
+
+  .archive-head__right {
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 
   .archive-head p {
     text-align: left;
+  }
+
+  .hero-slider-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .hero-slider-nav {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .archive-track {
@@ -830,8 +848,38 @@
       linear-gradient(180deg, rgba(10, 10, 10, 0.45) 0%, transparent 32%, rgba(10, 10, 10, 0.92) 100%);
   }
 
-  .hero-media img {
+  .hero-media img,
+  .hero-slide img {
     object-position: 62% center;
+  }
+
+  .hero-slider-bar {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .hero-slider-caption {
+    display: none;
+  }
+
+  .hero-dot {
+    width: 24px;
+  }
+
+  .archive-head__right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ceiling-lightbox__dialog {
+    padding: 14px;
+  }
+
+  .ceiling-lightbox__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .marquee-track {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS
+   ARCELING INTERIORS
    Interaction layer — cursor, page transitions, small UI details.
    ========================================================================== */
 

@@ -27,14 +27,17 @@ These files were supplied in the original workspace `images/` folder and copied 
 
 | Local file | Original supplied file | Used by |
 | --- | --- | --- |
+| `assets/images/hero-ceiling.jpg` | Custom AI-generated luxury twilight living room with timber & gypsum cove false ceiling | Homepage auto-sliding hero banner, The Grand Retreat, False ceiling design gallery |
+| `assets/images/ceiling-living-cove.jpg` | Custom AI-generated luxury living & dining room with curved stepped gypsum false ceiling & amber cove | Homepage auto-sliding hero banner, Urban Serenity, Closing CTA, False ceiling design gallery |
+| `assets/images/ceiling-office-baffle.jpg` | Custom AI-generated executive boardroom with acoustic timber baffle & linear LED false ceiling | Homepage auto-sliding hero banner, The Executive Suite, False ceiling design gallery |
 | `assets/images/archive/bedroom-suite.jpg` | `source-assets/supplied/1 (25).jpeg` | The Golden Residence hero/gallery |
-| `assets/images/archive/ceiling-gold-detail.jpg` | `source-assets/supplied/1 (18).jpeg` | Golden Residence gallery, journal, archive strip |
-| `assets/images/archive/ceiling-sculpture.jpg` | `source-assets/supplied/1 (22).jpeg` | Golden Residence gallery, archive strip |
-| `assets/images/archive/ceiling-modern.jpg` | `source-assets/supplied/1 (20).jpeg` | Urban Serenity gallery, Executive Suite gallery, archive strip |
-| `assets/images/archive/ceiling-hexagon.jpg` | `source-assets/supplied/1 (21).jpeg` | Executive Suite gallery |
-| `assets/images/archive/ceiling-minimal.jpg` | `source-assets/supplied/1 (23).jpeg` | Minimal Living gallery, archive strip |
-| `assets/images/archive/ceiling-mosaic.jpg` | `source-assets/supplied/1 (29).jpeg` | The Grand Retreat gallery, archive strip |
-| `assets/images/archive/wood-ceiling.jpg` | `source-assets/supplied/1 (31).jpeg` | Urban Serenity gallery, Minimal Living gallery, journal, archive strip |
+| `assets/images/archive/ceiling-gold-detail.jpg` | `source-assets/supplied/1 (18).jpeg` | Golden Residence gallery, journal, False ceiling design gallery |
+| `assets/images/archive/ceiling-sculpture.jpg` | `source-assets/supplied/1 (22).jpeg` | Golden Residence gallery, False ceiling design gallery |
+| `assets/images/archive/ceiling-modern.jpg` | `source-assets/supplied/1 (20).jpeg` | Urban Serenity gallery, Executive Suite gallery, False ceiling design gallery |
+| `assets/images/archive/ceiling-hexagon.jpg` | `source-assets/supplied/1 (21).jpeg` | Executive Suite gallery, False ceiling design gallery |
+| `assets/images/archive/ceiling-minimal.jpg` | `source-assets/supplied/1 (23).jpeg` | Minimal Living gallery, False ceiling design gallery |
+| `assets/images/archive/ceiling-mosaic.jpg` | `source-assets/supplied/1 (29).jpeg` | The Grand Retreat gallery, False ceiling design gallery |
+| `assets/images/archive/wood-ceiling.jpg` | `source-assets/supplied/1 (31).jpeg` | Urban Serenity gallery, Minimal Living gallery, journal, False ceiling design gallery |
 
 ## Brand assets
 

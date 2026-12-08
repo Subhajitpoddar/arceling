@@ -1,13 +1,13 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS
+   ARCELING INTERIORS
    Content rendering, navigation, filters, sliders and form behaviour.
-   Depends on assets/js/data.js (window.BLUEBELL).
+   Depends on assets/js/data.js (window.ARCELING).
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var DATA = window.BLUEBELL;
+  var DATA = window.ARCELING;
   if (!DATA) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -215,6 +215,163 @@
   }
 
   /* ------------------------------------------------------------------
+     Hero auto-sliding banner
+     ------------------------------------------------------------------ */
+  function initHeroSlider() {
+    var hero = $("[data-hero-slider]");
+    if (!hero) return;
+
+    var slides = $$("[data-hero-slide]", hero);
+    if (slides.length < 2) return;
+
+    var dots = $$("[data-hero-dot]", hero);
+    var prevBtn = $("[data-hero-prev]", hero);
+    var nextBtn = $("[data-hero-next]", hero);
+    var toggleBtn = $("[data-hero-toggle]", hero);
+    var countEl = $("[data-hero-count]", hero);
+    var tagEl = $("[data-hero-tag]", hero);
+    var captionEl = $("[data-hero-caption]", hero);
+    var controlsBar = $(".hero-slider-bar", hero);
+
+    var DURATION = 5500;
+    var index = 0;
+    var timer = null;
+    var hoverPaused = false;
+    var userPaused = reduceMotion;
+
+    hero.style.setProperty("--hero-duration", DURATION + "ms");
+
+    function updatePausedState() {
+      var paused = userPaused || hoverPaused || document.hidden;
+      hero.classList.toggle("is-paused", paused);
+      hero.classList.toggle("is-user-paused", userPaused);
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        toggleBtn.setAttribute("aria-label", userPaused ? "Resume auto-sliding banner" : "Pause auto-sliding banner");
+      }
+      return paused;
+    }
+
+    function restartTimer() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      if (updatePausedState()) return;
+      timer = window.setInterval(function () {
+        goTo(index + 1, false);
+      }, DURATION);
+    }
+
+    function goTo(nextIndex, resetAuto) {
+      var target = (nextIndex + slides.length) % slides.length;
+      if (target === index && resetAuto !== true) return;
+
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === target);
+      });
+
+      dots.forEach(function (dot, i) {
+        dot.classList.remove("is-active");
+        dot.setAttribute("aria-selected", i === target ? "true" : "false");
+        if (i === target) {
+          void dot.offsetWidth;
+          dot.classList.add("is-active");
+        }
+      });
+
+      index = target;
+      var activeSlide = slides[index];
+      if (countEl) {
+        countEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      }
+      if (tagEl) {
+        tagEl.textContent = activeSlide.getAttribute("data-slide-tag") || "";
+      }
+      if (captionEl) {
+        captionEl.textContent = activeSlide.getAttribute("data-slide-label") || "";
+      }
+
+      if (resetAuto) restartTimer();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goTo(index - 1, true);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goTo(index + 1, true);
+      });
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var target = parseInt(dot.getAttribute("data-hero-dot"), 10);
+        if (!isNaN(target)) goTo(target, true);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        restartTimer();
+      });
+    }
+
+    if (controlsBar) {
+      controlsBar.addEventListener("pointerenter", function () {
+        hoverPaused = true;
+        restartTimer();
+      });
+      controlsBar.addEventListener("pointerleave", function () {
+        hoverPaused = false;
+        restartTimer();
+      });
+      controlsBar.addEventListener("focusin", function () {
+        hoverPaused = true;
+        restartTimer();
+      });
+      controlsBar.addEventListener("focusout", function (event) {
+        if (controlsBar.contains(event.relatedTarget)) return;
+        hoverPaused = false;
+        restartTimer();
+      });
+      controlsBar.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goTo(index - 1, true);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goTo(index + 1, true);
+        }
+      });
+    }
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+    hero.addEventListener("touchstart", function (event) {
+      if (!event.touches || event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    hero.addEventListener("touchend", function (event) {
+      if (!event.changedTouches || event.changedTouches.length !== 1) return;
+      var dx = event.changedTouches[0].clientX - touchStartX;
+      var dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goTo(dx < 0 ? index + 1 : index - 1, true);
+      }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", restartTimer);
+    goTo(0, true);
+  }
+
+  /* ------------------------------------------------------------------
      Testimonials
      ------------------------------------------------------------------ */
   function initTestimonials() {
@@ -373,9 +530,9 @@
       setText("[data-next-title]", next.title);
     }
 
-    document.title = project.title + " — Bluebell Interiors";
+    document.title = project.title + " — Arceling Interiors";
 
-    var description = project.summary + " " + project.type + " in " + project.location + " by Bluebell Interiors.";
+    var description = project.summary + " " + project.type + " in " + project.location + " by Arceling Interiors.";
     var canonicalUrl = window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(project.id);
     var imageUrl = new URL(project.image, window.location.href).href;
 
@@ -386,11 +543,11 @@
     if (canonical) canonical.setAttribute("href", canonicalUrl);
 
     [
-      ["meta[property='og:title']", project.title + " — Bluebell Interiors"],
+      ["meta[property='og:title']", project.title + " — Arceling Interiors"],
       ["meta[property='og:description']", description],
       ["meta[property='og:url']", canonicalUrl],
       ["meta[property='og:image']", imageUrl],
-      ["meta[name='twitter:title']", project.title + " — Bluebell Interiors"],
+      ["meta[name='twitter:title']", project.title + " — Arceling Interiors"],
       ["meta[name='twitter:description']", description],
       ["meta[name='twitter:image']", imageUrl]
     ].forEach(function (pair) {
@@ -707,8 +864,127 @@
       track.addEventListener("pointerleave", end);
       track.addEventListener("pointercancel", end);
       track.addEventListener("click", function (event) {
-        if (moved) event.preventDefault();
+        if (moved) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     False ceiling design gallery + lightbox
+     ------------------------------------------------------------------ */
+  function initCeilingGallery() {
+    var track = $("[data-ceiling-gallery]");
+    if (!track) return;
+
+    var prevScroll = $("[data-archive-prev]");
+    var nextScroll = $("[data-archive-next]");
+    var step = function () {
+      return Math.max(260, Math.round(track.clientWidth * 0.65));
+    };
+
+    if (prevScroll) {
+      prevScroll.addEventListener("click", function () {
+        track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" });
       });
+    }
+
+    if (nextScroll) {
+      nextScroll.addEventListener("click", function () {
+        track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    }
+
+    var lightbox = $("[data-ceiling-lightbox]");
+    if (!lightbox) return;
+
+    var items = $$("[data-ceiling-item]", track);
+    if (!items.length) return;
+
+    var mediaEl = $("[data-lightbox-media]", lightbox);
+    var countEl = $("[data-lightbox-count]", lightbox);
+    var titleEl = $("[data-lightbox-title]", lightbox);
+    var specEl = $("[data-lightbox-spec]", lightbox);
+    var prevBtn = $("[data-lightbox-prev]", lightbox);
+    var nextBtn = $("[data-lightbox-next]", lightbox);
+    var closeBtns = $$("[data-lightbox-close]", lightbox);
+
+    var current = 0;
+    var triggerEl = null;
+
+    function show(idx) {
+      current = (idx + items.length) % items.length;
+      var item = items[current];
+      var sourceImg = $("img", item);
+      if (mediaEl && sourceImg) {
+        var imgEl = $("img", mediaEl);
+        if (!imgEl) {
+          imgEl = document.createElement("img");
+          imgEl.setAttribute("data-lightbox-img", "");
+          mediaEl.appendChild(imgEl);
+        }
+        imgEl.src = sourceImg.currentSrc || sourceImg.src;
+        imgEl.alt = sourceImg.alt || "";
+      }
+      if (countEl) {
+        countEl.textContent = String(current + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+      }
+      if (titleEl) {
+        titleEl.textContent = item.getAttribute("data-title") || "";
+      }
+      if (specEl) {
+        specEl.textContent = item.getAttribute("data-spec") || "";
+      }
+    }
+
+    function open(idx, opener) {
+      triggerEl = opener || null;
+      show(idx);
+      lightbox.hidden = false;
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("is-locked");
+      var closeBtn = $(".ceiling-lightbox__close", lightbox);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      lightbox.setAttribute("aria-hidden", "true");
+      if (mediaEl) mediaEl.innerHTML = "";
+      document.body.classList.remove("is-locked");
+      if (triggerEl && typeof triggerEl.focus === "function") {
+        triggerEl.focus();
+      }
+    }
+
+    items.forEach(function (item, idx) {
+      var btn = $(".archive-item__btn", item) || item;
+      btn.addEventListener("click", function () {
+        open(idx, btn);
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+    closeBtns.forEach(function (btn) {
+      btn.addEventListener("click", close);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(current - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(current + 1);
+      }
     });
   }
 
@@ -725,12 +1001,14 @@
     setActiveNav();
     initHeader();
     initMobileMenu();
+    initHeroSlider();
     initTestimonials();
     initFilters();
     initProjectDetail();
     initContactForm();
     initParticles();
     initArchiveDrag();
+    initCeilingGallery();
 
     window.requestAnimationFrame(function () {
       document.body.classList.add("is-loaded");

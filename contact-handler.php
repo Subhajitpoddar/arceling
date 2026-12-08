@@ -1,6 +1,6 @@
 <?php
 /**
- * Bluebell Interiors — optional cPanel form handler.
+ * Arceling Interiors — optional cPanel form handler.
  * ---------------------------------------------------------------------------
  * 1. Replace $recipient and $fromAddress with real addresses on your domain.
  * 2. In assets/js/data.js set: formEndpoint: "contact-handler.php"
@@ -17,7 +17,7 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$recipient = 'studio@bluebellinteriors.com';
+$recipient = 'studio@arceling.com';
 $fromAddress = 'no-reply@your-domain.com';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -90,7 +90,7 @@ if ($errors) {
 
 $subject = 'New project enquiry — ' . $name . ' / ' . $projectType;
 $body = implode("\n", [
-    'New enquiry from the Bluebell Interiors website.',
+    'New enquiry from the Arceling Interiors website.',
     '',
     'Name: ' . $name,
     'Email: ' . $email,
@@ -105,7 +105,7 @@ $body = implode("\n", [
 ]);
 
 $headers = [
-    'From: Bluebell Interiors <' . $fromAddress . '>',
+    'From: Arceling Interiors <' . $fromAddress . '>',
     'Reply-To: ' . $email,
     'Content-Type: text/plain; charset=UTF-8',
     'X-Mailer: PHP/' . phpversion()

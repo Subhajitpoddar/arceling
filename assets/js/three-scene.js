@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS
+   ARCELING INTERIORS
    Signature Three.js experience — a restrained golden architectural portal.
    --------------------------------------------------------------------------
    Three.js is loaded dynamically from a pinned CDN build. If the import or

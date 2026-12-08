@@ -1,17 +1,17 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS — CONTENT LAYER
+   ARCELING INTERIORS — CONTENT LAYER
    Edit this single file to replace the demo studio content, projects,
    services, process, testimonials, journal entries and contact details.
    No frameworks. No build step.
    ========================================================================== */
 
-window.BLUEBELL = {
+window.ARCELING = {
   site: {
-    name: "Bluebell",
-    legalName: "Bluebell Interiors",
+    name: "Arceling",
+    legalName: "Arceling Interiors",
     descriptor: "Interior Architecture & Design",
     tagline: "Spaces with a quiet echo.",
-    email: "studio@bluebellinteriors.com",
+    email: "studio@arceling.com",
     phone: "+91\u00a000000\u00a000000",
     phoneHref: "+910000000000",
     whatsapp: "910000000000",
@@ -82,12 +82,12 @@ window.BLUEBELL = {
       year: "2023",
       area: "2,650 sq ft",
       duration: "7 months",
-      image: "assets/images/project-04.jpg",
-      alt: "Warm modern living room with a low grey sofa, timber coffee table, brass floor lamp and garden views.",
+      image: "assets/images/ceiling-living-cove.jpg",
+      alt: "Open-plan living and dining space with a curved stepped gypsum false ceiling, warm amber cove lighting and track spotlights.",
       gallery: [
         {
-          image: "assets/images/project-04.jpg",
-          alt: "The living room at Urban Serenity, framed by clerestory windows and warm timber."
+          image: "assets/images/ceiling-living-cove.jpg",
+          alt: "The living and dining room at Urban Serenity, crowned by a curved gypsum cove false ceiling."
         },
         {
           image: "assets/images/archive/wood-ceiling.jpg",
@@ -118,12 +118,12 @@ window.BLUEBELL = {
       year: "2024",
       area: "5,400 sq ft",
       duration: "11 months",
-      image: "assets/images/project-office.jpg",
-      alt: "A dark, glass-partitioned workplace corridor with polished concrete floors and warm pendant lighting.",
+      image: "assets/images/ceiling-office-baffle.jpg",
+      alt: "Executive boardroom featuring an acoustic timber baffle and dark matte plaster false ceiling with recessed linear warm LED channels.",
       gallery: [
         {
-          image: "assets/images/project-office.jpg",
-          alt: "The glass-partitioned arrival corridor at The Executive Suite."
+          image: "assets/images/ceiling-office-baffle.jpg",
+          alt: "The executive boardroom at The Executive Suite with acoustic timber baffle false ceiling."
         },
         {
           image: "assets/images/project-office-alt.jpg",
@@ -154,8 +154,8 @@ window.BLUEBELL = {
       year: "2023",
       area: "1,850 sq ft",
       duration: "6 months",
-      image: "assets/images/project-06.jpg",
-      alt: "Neutral living room with a soft grey sofa, woven pendant lights, a vintage rug and abundant greenery.",
+      image: "assets/images/archive/ceiling-minimal.jpg",
+      alt: "Minimal gypsum false ceiling with thin continuous lines of warm LED light and a sculptural ceiling fan.",
       gallery: [
         {
           image: "assets/images/project-06.jpg",
@@ -190,12 +190,12 @@ window.BLUEBELL = {
       year: "2022",
       area: "7,800 sq ft",
       duration: "16 months",
-      image: "assets/images/project-05.jpg",
-      alt: "Contemporary villa at dusk with warm interior lighting, deep roof overhangs and a mature tree in the garden.",
+      image: "assets/images/hero-ceiling.jpg",
+      alt: "Luxury contemporary living room at twilight with a multi-layered walnut timber and gypsum false ceiling and warm cove lighting.",
       gallery: [
         {
-          image: "assets/images/project-05.jpg",
-          alt: "The Grand Retreat at dusk, with its living pavilion glowing behind the garden."
+          image: "assets/images/hero-ceiling.jpg",
+          alt: "The Grand Retreat living pavilion with walnut slatted and gypsum false ceiling."
         },
         {
           image: "assets/images/project-03.jpg",

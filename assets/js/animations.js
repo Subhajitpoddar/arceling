@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BLUEBELL INTERIORS
+   ARCELING INTERIORS
    Motion layer — GSAP + ScrollTrigger
    --------------------------------------------------------------------------
    Every effect is progressive enhancement. If GSAP fails to load, or the
@@ -62,15 +62,21 @@
         0.2
       )
       .fromTo(
+        ".hero-slider-bar",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
+        0.58
+      )
+      .fromTo(
         ".hero-bottom > *",
         { opacity: 0, y: 18 },
         { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: "power3.out" },
         0.7
       )
       .fromTo(
-        ".hero-media img",
-        { scale: 1.1 },
-        { scale: 1.055, duration: 2.6, ease: "power2.out" },
+        ".hero-slides",
+        { scale: 1.07 },
+        { scale: 1, duration: 2.4, ease: "power2.out" },
         0
       )
       .fromTo(
